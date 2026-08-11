@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ASD Detection System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>ASD Detection System</h1>
+            <p>Deep Learning Based Facial Image Analysis</p>
+        </div>
+
+
+        <!-- Input Card -->
+        <div class="card">
+
+            <h2>Upload or Capture Image</h2>
+
+            <p class="instruction">
+                Upload a facial image or use your camera
+                for ASD prediction.
+            </p>
+
+
+            <!-- Buttons -->
+            <div class="button-group">
+
+                <label for="imageInput" class="btn upload-btn">
+                    🖼 Upload Image
+                </label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    id="cameraBtn"
+                    class="btn camera-btn"
+                >
+                    📷 Open Camera
+                </button>
+
+            </div>
+
+
+            <!-- Camera -->
+            <div
+                id="cameraSection"
+                class="camera-section"
+                style="display: none;"
+            >
+
+                <video
+                    id="camera"
+                    autoplay
+                    playsinline
+                ></video>
+
+                <div class="camera-controls">
+
+                    <button
+                        id="captureBtn"
+                        class="btn capture-btn"
+                    >
+                        📸 Capture Image
+                    </button>
+
+                    <button
+                        id="closeCameraBtn"
+                        class="btn close-btn"
+                    >
+                        ✕ Close Camera
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Image Preview -->
+            <div
+                id="previewSection"
+                class="preview-section"
+                style="display: none;"
+            >
+
+                <h3>Selected Image</h3>
+
+                <img
+                    id="previewImage"
+                    alt="Selected Image"
+                >
+
+            </div>
+
+
+            <!-- Predict Button -->
+            <button
+                id="predictBtn"
+                class="predict-btn"
+                disabled
+            >
+                🔍 Predict ASD
+            </button>
+
+
+            <!-- Loading -->
+            <div
+                id="loading"
+                class="loading"
+                style="display: none;"
+            >
+                <div class="spinner"></div>
+
+                <p>
+                    Analyzing image...
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <p>
+                ASD Detection using RegNetY-800MF
+            </p>
+
+            <p>
+                AI-Based Research Project
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

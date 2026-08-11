@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASD Detection Result</title>
+
+<!-- Screenshot Library -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff 0%,
+            #f5f3ff 45%,
+            #ecfeff 100%
+        );
+    min-height: 100vh;
+    color: #172033;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 16px;
+    color: #64748b;
+}
+
+
+/* ================================
+   COMMON CARD
+================================ */
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+.section-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::before {
+    content: "";
+    width: 6px;
+    height: 25px;
+    border-radius: 10px;
+    background: linear-gradient(
+        180deg,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+
+/* ================================
+   CLASSIFICATION
+================================ */
+
+.classification-box {
+    text-align: center;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #eef2ff
+        );
+
+    border: 1px solid #bfdbfe;
+
+    margin-bottom: 22px;
+}
+
+.classification-label {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#classification {
+    font-size: 38px;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+
+/* ================================
+   SUMMARY
+================================ */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.summary-item {
+    padding: 22px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+
+    border: 1px solid #e2e8f0;
+}
+
+.label {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.value {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172554;
+}
+
+
+/* ================================
+   PROBABILITY
+================================ */
+
+.probability-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.probability-card {
+    padding: 22px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.probability-card:first-child {
+    border-top: 5px solid #ef4444;
+}
+
+.probability-card:last-child {
+    border-top: 5px solid #22c55e;
+}
+
+.probability-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.probability-card:first-child .probability-header {
+    color: #b91c1c;
+}
+
+.probability-card:last-child .probability-header {
+    color: #15803d;
+}
+
+.probability-value {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.bar-background {
+    width: 100%;
+    height: 18px;
+
+    background: #e2e8f0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+
+    border-radius: 20px;
+
+    transition: width 1s ease;
+}
+
+.asd-bar {
+    background:
+        linear-gradient(
+            90deg,
+            #f87171,
+            #dc2626
+        );
+}
+
+.non-asd-bar {
+    background:
+        linear-gradient(
+            90deg,
+            #4ade80,
+            #16a34a
+        );
+}
+
+
+/* ================================
+   GRAD-CAM
+================================ */
+
+.visual-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.visual-box {
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.visual-box:nth-child(1) {
+    border-top: 5px solid #2563eb;
+}
+
+.visual-box:nth-child(2) {
+    border-top: 5px solid #f59e0b;
+}
+
+.visual-box:nth-child(3) {
+    border-top: 5px solid #7c3aed;
+}
+
+.visual-box h3 {
+    margin-bottom: 15px;
+
+    font-size: 18px;
+
+    color: #172554;
+
+    font-weight: 800;
+}
+
+.visual-box img {
+    width: 100%;
+    height: 320px;
+
+    object-fit: contain;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    display: block;
+}
+
+.description {
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+    line-height: 1.6;
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+}
+
+button {
+    padding: 14px 25px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    box-shadow:
+        0 6px 15px rgba(15, 23, 42, 0.12);
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 20px rgba(15, 23, 42, 0.18);
+}
+
+
+/* Screenshot */
+
+.download-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #16a34a,
+            #059669
+        );
+}
+
+.download-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #15803d,
+            #047857
+        );
+}
+
+
+/* PDF */
+
+.pdf-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #dc2626,
+            #e11d48
+        );
+}
+
+.pdf-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #b91c1c,
+            #be123c
+        );
+}
+
+
+/* Analyze Again */
+
+.button-container button:last-child {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+}
+
+.button-container button:last-child:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #4338ca
+        );
+}
+
+
+/* ================================
+   FOOTER NOTE
+================================ */
+
+.note {
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    color: #9a3412;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 900px) {
+
+    .visual-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-box img {
+        height: 300px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .card {
+        padding: 22px 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .probability-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #classification {
+        font-size: 30px;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+
+/* ================================
+   PRINT / PDF
+================================ */
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .visual-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .button-container {
+        display: none;
+    }
+
+    .note {
+        margin-top: 20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="resultPage">
+
+<!-- ================================
+     HEADER
+================================ -->
+
+<div class="header">
+
+<h1>ASD Detection Result</h1>
+
+<p>
+    Deep Learning Based Facial Image Analysis
+</p>
+
+
+</div>
+
+<!-- ================================
+     PREDICTION SUMMARY
+================================ -->
+
+<div class="card">
+
+
+<div class="section-title">
+    Prediction Summary
+</div>
+
+
+<div class="classification-box">
+
+    <div class="classification-label">
+        Classification
+    </div>
+
+    <div id="classification">
+        Loading...
+    </div>
+
+</div>
+
+
+<div class="summary-grid">
+
+    <div class="summary-item">
+
+        <div class="label">
+            Confidence
+        </div>
+
+        <div
+            class="value"
+            id="confidence">
+
+            --
+
+        </div>
+
+    </div>
+
+
+    <div class="summary-item">
+
+        <div class="label">
+            Model
+        </div>
+
+        <div class="value">
+            RegNetY-800MF
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ================================
+     CLASS PROBABILITY
+================================ -->
+
+<div class="card">
+
+
+<div class="section-title">
+    Class Probability
+</div>
+
+
+<div class="probability-grid">
+
+
+    <div class="probability-card">
+
+        <div class="probability-header">
+
+            <span>
+                ASD Probability
+            </span>
+
+            <span
+                id="asdProbabilityText"
+                class="probability-value">
+
+                0%
+
+            </span>
+
+        </div>
+
+
+        <div class="bar-background">
+
+            <div
+                id="asdBar"
+                class="bar asd-bar">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="probability-card">
+
+        <div class="probability-header">
+
+            <span>
+                Non-ASD Probability
+            </span>
+
+            <span
+                id="nonAsdProbabilityText"
+                class="probability-value">
+
+                0%
+
+            </span>
+
+        </div>
+
+
+        <div class="bar-background">
+
+            <div
+                id="nonAsdBar"
+                class="bar non-asd-bar">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ================================
+     GRAD-CAM
+================================ -->
+
+<div class="card">
+
+
+<div class="section-title">
+    Grad-CAM Visualization
+</div>
+
+
+<div class="visual-grid">
+
+
+    <div class="visual-box">
+
+        <h3>
+            Original Image
+        </h3>
+
+        <img
+            id="originalImage"
+            src=""
+            alt="Original Image">
+
+        <div class="description">
+            Original facial image provided
+            to the model.
+        </div>
+
+    </div>
+
+
+    <div class="visual-box">
+
+        <h3>
+            Grad-CAM Heatmap
+        </h3>
+
+        <img
+            id="heatmapImage"
+            src=""
+            alt="Grad-CAM Heatmap">
+
+        <div class="description">
+            Heatmap showing regions that
+            received stronger attention
+            from the model.
+        </div>
+
+    </div>
+
+
+    <div class="visual-box">
+
+        <h3>
+            Overlay Image
+        </h3>
+
+        <img
+            id="overlayImage"
+            src=""
+            alt="Grad-CAM Overlay">
+
+        <div class="description">
+            Grad-CAM heatmap overlaid on
+            the original facial image.
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+<!-- ================================
+     BUTTONS
+================================ -->
+
+<div class="button-container">
+
+
+<button
+    class="download-btn"
+    onclick="downloadScreenshot()">
+
+    Download Screenshot
+
+</button>
+
+
+<button
+    class="pdf-btn"
+    onclick="downloadPDF()">
+
+    Download PDF
+
+</button>
+
+
+<button
+    onclick="goBack()">
+
+    Analyze Another Image
+
+</button>
+
+
+</div>
+
+<!-- ================================
+     NOTE
+================================ -->
+
+<div class="note">
+
+
+This AI system provides an automated
+prediction and should not be considered
+a medical diagnosis.
+
+
+</div>
+
+</div>
+
+<script>
+
+/* ================================
+   GET STORED DATA
+================================ */
+
+const storedResult =
+    sessionStorage.getItem("asdResult");
+
+const originalImage =
+    sessionStorage.getItem("originalImage");
+
+
+/* ================================
+   DISPLAY RESULT
+================================ */
+
+if (!storedResult) {
+
+    document.getElementById(
+        "classification"
+    ).innerText =
+        "No result found.";
+
+}
+else {
+
+    const result =
+        JSON.parse(storedResult);
+
+
+    /* Classification */
+
+    document.getElementById(
+        "classification"
+    ).innerText =
+        result.prediction;
+
+
+    /* Classification Color */
+
+    const classification =
+        result.prediction.toLowerCase();
+
+    const classificationElement =
+        document.getElementById(
+            "classification"
+        );
+
+    if (
+        classification.includes("non")
+    ) {
+
+        classificationElement.style.color =
+            "#16a34a";
+
+    }
+    else {
+
+        classificationElement.style.color =
+            "#dc2626";
+
+    }
+
+
+    /* Confidence */
+
+    const confidence =
+        result.confidence * 100;
+
+    document.getElementById(
+        "confidence"
+    ).innerText =
+        confidence.toFixed(2) + "%";
+
+
+    /* ASD Probability */
+
+    const asdProbability =
+        result.asd_probability * 100;
+
+    document.getElementById(
+        "asdProbabilityText"
+    ).innerText =
+        asdProbability.toFixed(2) + "%";
+
+    document.getElementById(
+        "asdBar"
+    ).style.width =
+        asdProbability + "%";
+
+
+    /* Non-ASD Probability */
+
+    const nonAsdProbability =
+        result.non_asd_probability * 100;
+
+    document.getElementById(
+        "nonAsdProbabilityText"
+    ).innerText =
+        nonAsdProbability.toFixed(2) + "%";
+
+    document.getElementById(
+        "nonAsdBar"
+    ).style.width =
+        nonAsdProbability + "%";
+
+
+    /* Original Image */
+
+    if (originalImage) {
+
+        document.getElementById(
+            "originalImage"
+        ).src =
+            originalImage;
+
+    }
+
+
+    /* Grad-CAM Heatmap */
+
+    if (result.gradcam_heatmap) {
+
+        document.getElementById(
+            "heatmapImage"
+        ).src =
+            result.gradcam_heatmap;
+
+    }
+    else {
+
+        document.getElementById(
+            "heatmapImage"
+        ).alt =
+            "Grad-CAM heatmap not available";
+
+    }
+
+
+    /* Grad-CAM Overlay */
+
+    if (result.gradcam_overlay) {
+
+        document.getElementById(
+            "overlayImage"
+        ).src =
+            result.gradcam_overlay;
+
+    }
+    else {
+
+        document.getElementById(
+            "overlayImage"
+        ).alt =
+            "Grad-CAM overlay not available";
+
+    }
+
+}
+
+
+/* ================================
+   DOWNLOAD SCREENSHOT
+================================ */
+
+async function downloadScreenshot() {
+
+    try {
+
+        const resultPage =
+            document.getElementById(
+                "resultPage"
+            );
+
+
+        const canvas =
+            await html2canvas(
+                resultPage,
+                {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: "#f4f7fb"
+                }
+            );
+
+
+        const link =
+            document.createElement("a");
+
+
+        link.download =
+            "ASD_Detection_Result.png";
+
+
+        link.href =
+            canvas.toDataURL(
+                "image/png"
+            );
+
+
+        link.click();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Screenshot Error:",
+            error
+        );
+
+        alert(
+            "Unable to download screenshot."
+        );
+
+    }
+
+}
+
+
+/* ================================
+   DOWNLOAD PDF
+================================ */
+
+function downloadPDF() {
+
+    window.print();
+
+}
+
+
+/* ================================
+   ANALYZE ANOTHER IMAGE
+================================ */
+
+function goBack() {
+
+    sessionStorage.removeItem(
+        "asdResult"
+    );
+
+    sessionStorage.removeItem(
+        "originalImage"
+    );
+
+
+    window.location.href =
+        "index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
