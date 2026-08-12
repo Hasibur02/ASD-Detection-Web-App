@@ -2,6 +2,11 @@ import torch
 import torch.nn as nn
 from torchvision.models import regnet_y_800mf
 from torchvision import transforms
+import os
+import torch
+import torch.nn as nn
+from torchvision.models import regnet_y_800mf
+from torchvision import transforms
 
 
 # -------------------------------------------------
@@ -33,7 +38,12 @@ def load_model():
         nn.Linear(in_features, 2)
     )
 
-    checkpoint_path = r"E:\ASD_Web_App\models\regnet_y800mf.pth"
+    #checkpoint_path = r"E:\ASD_Web_App\models\regnet_y800mf.pth"
+    checkpoint_path = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    "models",
+    "regnet_y800mf.pth"
+)
 
     checkpoint = torch.load(
         checkpoint_path,
