@@ -1,7 +1,3 @@
-import torch
-import torch.nn as nn
-from torchvision.models import regnet_y_800mf
-from torchvision import transforms
 import os
 import torch
 import torch.nn as nn
@@ -29,6 +25,7 @@ transform = transforms.Compose([
 
 def load_model():
 
+    # Create model without pretrained weights
     model = regnet_y_800mf(weights=None)
 
     in_features = model.fc.in_features
@@ -38,19 +35,20 @@ def load_model():
         nn.Linear(in_features, 2)
     )
 
-    #checkpoint_path = r"E:\ASD_Web_App\models\regnet_y800mf.pth"
+    # Model checkpoint path
     checkpoint_path = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)),
-    "models",
-    "regnet_y800mf.pth"
-)
-
-    checkpoint = torch.load(
-        checkpoint_path,
-        map_location="cpu"
+        os.path.dirname(os.path.dirname(__file__)),
+        "models",
+        "regnet_y800mf.pth"
     )
 
-    # Different checkpoint formats
+    # Load checkpoint directly on CPU
+    checkpoint = torch.load(
+        checkpoint_path,
+        map_location=torch.device("cpu")
+    )
+
+    # Handle different checkpoint formats
     if isinstance(checkpoint, dict):
 
         if "state_dict" in checkpoint:
@@ -62,15 +60,21 @@ def load_model():
     # Remove DataParallel prefix
     new_state_dict = {}
 
-    for k, v in checkpoint.items():
+    for key, value in checkpoint.items():
 
-        if k.startswith("module."):
-            k = k[7:]
+        if key.startswith("module."):
+            key = key[7:]
 
-        new_state_dict[k] = v
+        new_state_dict[key] = value
 
+    # Load trained weights
     model.load_state_dict(new_state_dict)
 
+    # Evaluation mode
     model.eval()
+
+    # Release checkpoint memory
+    del checkpoint
+    del new_state_dict
 
     return model
