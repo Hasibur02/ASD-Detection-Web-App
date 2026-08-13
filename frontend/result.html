@@ -1,24 +1,32 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
 <title>ASD Detection Result</title>
 
-<!-- Screenshot Library -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 
 <style>
 
-/* ================================
-   GLOBAL
-================================ */
+/* =========================================================
+   ASD DETECTION SYSTEM
+   PREMIUM FINAL RESULT PAGE
+   Deep Navy + Blue + Cyan + Teal
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
 
 * {
     margin: 0;
@@ -26,394 +34,833 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: #F8FAFC;
+
+    padding: 42px 20px;
+
     background:
+
+        radial-gradient(
+            circle at 10% 0%,
+            rgba(37, 99, 235, 0.18),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 92% 15%,
+            rgba(14, 165, 233, 0.10),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(20, 184, 166, 0.12),
+            transparent 30%
+        ),
+
         linear-gradient(
             135deg,
-            #eff6ff 0%,
-            #f5f3ff 45%,
-            #ecfeff 100%
+            #030812 0%,
+            #06111D 48%,
+            #081A28 100%
         );
-    min-height: 100vh;
-    color: #172033;
-    padding: 40px 20px;
+
+    overflow-x: hidden;
 }
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
 
 .container {
+
     width: 100%;
-    max-width: 1150px;
-    margin: auto;
+
+    max-width: 1120px;
+
+    margin: 0 auto;
 }
 
 
-/* ================================
+/* =========================================================
    HEADER
-================================ */
+========================================================= */
 
 .header {
+
     text-align: center;
-    margin-bottom: 30px;
+
+    margin-bottom: 38px;
 }
 
 .header h1 {
-    font-size: 38px;
-    font-weight: 800;
-    color: #172554;
-    margin-bottom: 10px;
+
+    margin-bottom: 11px;
+
+    font-size: 42px;
+
+    line-height: 1.15;
+
+    font-weight: 850;
+
+    letter-spacing: -1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #60A5FA 0%,
+            #38BDF8 45%,
+            #2DD4BF 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
 }
 
 .header p {
-    font-size: 16px;
-    color: #64748b;
-}
 
+    color: #8FA3B8;
 
-/* ================================
-   COMMON CARD
-================================ */
-
-.card {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 30px;
-    margin-bottom: 25px;
-
-    border: 1px solid #e2e8f0;
-
-    box-shadow:
-        0 12px 35px rgba(15, 23, 42, 0.08);
-}
-
-.section-title {
-    font-size: 23px;
-    font-weight: 800;
-    color: #172554;
-    margin-bottom: 22px;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.section-title::before {
-    content: "";
-    width: 6px;
-    height: 25px;
-    border-radius: 10px;
-    background: linear-gradient(
-        180deg,
-        #2563eb,
-        #7c3aed
-    );
-}
-
-
-/* ================================
-   CLASSIFICATION
-================================ */
-
-.classification-box {
-    text-align: center;
-
-    padding: 30px;
-
-    border-radius: 18px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #eff6ff,
-            #eef2ff
-        );
-
-    border: 1px solid #bfdbfe;
-
-    margin-bottom: 22px;
-}
-
-.classification-label {
-    font-size: 14px;
-    color: #64748b;
-    margin-bottom: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-#classification {
-    font-size: 38px;
-    font-weight: 800;
-    color: #2563eb;
-}
-
-
-/* ================================
-   SUMMARY
-================================ */
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.summary-item {
-    padding: 22px;
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #f8fafc,
-            #eef2ff
-        );
-
-    border: 1px solid #e2e8f0;
-}
-
-.label {
-    font-size: 14px;
-    color: #64748b;
-    margin-bottom: 8px;
-    font-weight: 600;
-}
-
-.value {
-    font-size: 27px;
-    font-weight: 800;
-    color: #172554;
-}
-
-
-/* ================================
-   PROBABILITY
-================================ */
-
-.probability-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.probability-card {
-    padding: 22px;
-
-    border-radius: 16px;
-
-    background: #ffffff;
-
-    border: 1px solid #e2e8f0;
-
-    box-shadow:
-        0 5px 18px rgba(15, 23, 42, 0.05);
-}
-
-.probability-card:first-child {
-    border-top: 5px solid #ef4444;
-}
-
-.probability-card:last-child {
-    border-top: 5px solid #22c55e;
-}
-
-.probability-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin-bottom: 14px;
-
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.probability-card:first-child .probability-header {
-    color: #b91c1c;
-}
-
-.probability-card:last-child .probability-header {
-    color: #15803d;
-}
-
-.probability-value {
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.bar-background {
-    width: 100%;
-    height: 18px;
-
-    background: #e2e8f0;
-
-    border-radius: 20px;
-
-    overflow: hidden;
-}
-
-.bar {
-    height: 100%;
-    width: 0%;
-
-    border-radius: 20px;
-
-    transition: width 1s ease;
-}
-
-.asd-bar {
-    background:
-        linear-gradient(
-            90deg,
-            #f87171,
-            #dc2626
-        );
-}
-
-.non-asd-bar {
-    background:
-        linear-gradient(
-            90deg,
-            #4ade80,
-            #16a34a
-        );
-}
-
-
-/* ================================
-   GRAD-CAM
-================================ */
-
-.visual-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.visual-box {
-    background: #ffffff;
-
-    border-radius: 18px;
-
-    padding: 18px;
-
-    border: 1px solid #e2e8f0;
-
-    box-shadow:
-        0 6px 20px rgba(15, 23, 42, 0.06);
-}
-
-.visual-box:nth-child(1) {
-    border-top: 5px solid #2563eb;
-}
-
-.visual-box:nth-child(2) {
-    border-top: 5px solid #f59e0b;
-}
-
-.visual-box:nth-child(3) {
-    border-top: 5px solid #7c3aed;
-}
-
-.visual-box h3 {
-    margin-bottom: 15px;
-
-    font-size: 18px;
-
-    color: #172554;
-
-    font-weight: 800;
-}
-
-.visual-box img {
-    width: 100%;
-    height: 320px;
-
-    object-fit: contain;
-
-    background: #f8fafc;
-
-    border-radius: 12px;
-
-    border: 1px solid #cbd5e1;
-
-    display: block;
-}
-
-.description {
-    margin-top: 12px;
-
-    font-size: 13px;
-
-    color: #64748b;
+    font-size: 15px;
 
     line-height: 1.6;
 }
 
 
-/* ================================
-   BUTTONS
-================================ */
+/* =========================================================
+   COMMON CARD
+========================================================= */
 
-.button-container {
+.card {
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 30px;
+
+    margin-bottom: 24px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(14, 31, 48, 0.96),
+            rgba(6, 18, 30, 0.96)
+        );
+
+    border:
+        1px solid
+        rgba(100, 160, 190, 0.14);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+
+        0 25px 65px
+        rgba(0, 0, 0, 0.34),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.025);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CARD TOP GLOW
+========================================================= */
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12%;
+
+    right: 12%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(56, 189, 248, 0.75),
+            rgba(45, 212, 191, 0.60),
+            transparent
+        );
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+
     display: flex;
-    justify-content: center;
+
     align-items: center;
 
-    gap: 15px;
+    gap: 11px;
+
+    margin-bottom: 24px;
+
+    color: #F1F5F9;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.3px;
+}
+
+.section-title::before {
+
+    content: "";
+
+    width: 5px;
+
+    height: 25px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #38BDF8,
+            #2DD4BF
+        );
+}
+
+
+/* =========================================================
+   CLASSIFICATION BOX
+========================================================= */
+
+.classification-box {
+
+    padding: 31px 20px;
+
+    margin-bottom: 22px;
+
+    text-align: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 49, 72, 0.72),
+            rgba(8, 29, 45, 0.78)
+        );
+
+    border:
+        1px solid
+        rgba(56, 189, 248, 0.17);
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.025),
+
+        0 10px 30px
+        rgba(0, 0, 0, 0.12);
+}
+
+.classification-label {
+
+    margin-bottom: 10px;
+
+    color: #8FA3B8;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.5px;
+}
+
+#classification {
+
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    font-weight: 850;
+
+    color: #38BDF8;
+
+    text-shadow:
+        0 0 25px
+        rgba(56, 189, 248, 0.12);
+}
+
+
+/* =========================================================
+   SUMMARY GRID
+========================================================= */
+
+.summary-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   SUMMARY ITEM
+========================================================= */
+
+.summary-item {
+
+    min-height: 128px;
+
+    padding: 24px 20px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(12, 34, 51, 0.88),
+            rgba(7, 24, 38, 0.92)
+        );
+
+    border:
+        1px solid
+        rgba(100, 160, 190, 0.14);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.02),
+
+        0 8px 24px
+        rgba(0, 0, 0, 0.16);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.summary-item:hover {
+
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(56, 189, 248, 0.24);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.22);
+}
+
+
+.label {
+
+    margin-bottom: 9px;
+
+    color: #8FA3B8;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+}
+
+
+.value {
+
+    color: #E2E8F0;
+
+    font-size: 27px;
+
+    font-weight: 850;
+
+    line-height: 1.2;
+
+    text-align: center;
+}
+
+
+/* Confidence color */
+
+#confidence {
+
+    color: #38BDF8;
+}
+
+
+/* Model color */
+
+.summary-item:nth-child(2) .value {
+
+    color: #2DD4BF;
+
+    font-size: 24px;
+}
+
+
+/* =========================================================
+   PROBABILITY GRID
+========================================================= */
+
+.probability-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* =========================================================
+   PROBABILITY CARD
+========================================================= */
+
+.probability-card {
+
+    min-width: 0;
+
+    padding: 22px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(7, 24, 38, 0.86);
+
+    border:
+        1px solid
+        rgba(100, 160, 190, 0.13);
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.probability-card:hover {
+
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(100, 160, 190, 0.23);
+}
+
+
+.probability-card:first-child {
+
+    border-top:
+        4px solid
+        #EF4444;
+}
+
+.probability-card:last-child {
+
+    border-top:
+        4px solid
+        #22C55E;
+}
+
+
+/* =========================================================
+   PROBABILITY HEADER
+========================================================= */
+
+.probability-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.probability-card:first-child
+.probability-header {
+
+    color: #F87171;
+}
+
+.probability-card:last-child
+.probability-header {
+
+    color: #4ADE80;
+}
+
+.probability-value {
+
+    font-size: 18px;
+
+    font-weight: 850;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.bar-background {
+
+    width: 100%;
+
+    height: 14px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        #182D3E;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.035);
+}
+
+.bar {
+
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 20px;
+
+    transition:
+        width 1s ease;
+}
+
+.asd-bar {
+
+    background:
+        linear-gradient(
+            90deg,
+            #F87171,
+            #DC2626
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(239, 68, 68, 0.25);
+}
+
+.non-asd-bar {
+
+    background:
+        linear-gradient(
+            90deg,
+            #4ADE80,
+            #16A34A
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(34, 197, 94, 0.22);
+}
+
+
+/* =========================================================
+   GRAD-CAM GRID
+========================================================= */
+
+.visual-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   VISUAL BOX
+========================================================= */
+
+.visual-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 17px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(7, 24, 38, 0.84);
+
+    border:
+        1px solid
+        rgba(100, 160, 190, 0.13);
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.20);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.visual-box:hover {
+
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(100, 160, 190, 0.24);
+}
+
+
+/* Original */
+
+.visual-box:nth-child(1) {
+
+    border-top:
+        4px solid
+        #38BDF8;
+}
+
+
+/* Heatmap */
+
+.visual-box:nth-child(2) {
+
+    border-top:
+        4px solid
+        #F59E0B;
+}
+
+
+/* Overlay */
+
+.visual-box:nth-child(3) {
+
+    border-top:
+        4px solid
+        #2DD4BF;
+}
+
+
+/* =========================================================
+   VISUAL TITLE
+========================================================= */
+
+.visual-box h3 {
+
+    margin-bottom: 14px;
+
+    color: #E2E8F0;
+
+    font-size: 17px;
+
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   IMAGE FRAME
+========================================================= */
+
+.visual-box img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: contain;
+
+    object-position: center center;
+
+    margin: 0;
+
+    padding: 8px;
+
+    background:
+        #020A13;
+
+    border-radius: 13px;
+
+    border:
+        1px solid
+        rgba(100, 160, 190, 0.18);
+
+    box-shadow:
+        inset 0 0 20px
+        rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.description {
+
+    margin-top: 12px;
+
+    color: #8195AA;
+
+    font-size: 12.5px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.button-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 13px;
 
     flex-wrap: wrap;
 
-    margin-top: 30px;
+    margin-top: 28px;
 }
 
+
 button {
-    padding: 14px 25px;
+
+    min-height: 48px;
+
+    padding: 13px 22px;
 
     border: none;
 
-    border-radius: 12px;
+    border-radius: 11px;
 
-    color: white;
+    color: #FFFFFF;
 
-    font-size: 16px;
+    font-size: 14px;
 
     font-weight: 700;
 
     cursor: pointer;
 
-    transition: all 0.25s ease;
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease;
 
     box-shadow:
-        0 6px 15px rgba(15, 23, 42, 0.12);
+        0 7px 20px
+        rgba(0, 0, 0, 0.22);
 }
 
 button:hover {
+
     transform: translateY(-2px);
 
     box-shadow:
-        0 10px 20px rgba(15, 23, 42, 0.18);
+        0 12px 27px
+        rgba(0, 0, 0, 0.30);
+}
+
+button:active {
+
+    transform: translateY(0);
 }
 
 
 /* Screenshot */
 
 .download-btn {
+
     background:
         linear-gradient(
             135deg,
-            #16a34a,
-            #059669
+            #059669,
+            #10B981
         );
 }
 
 .download-btn:hover {
+
     background:
         linear-gradient(
             135deg,
-            #15803d,
-            #047857
+            #047857,
+            #059669
         );
 }
 
@@ -421,162 +868,425 @@ button:hover {
 /* PDF */
 
 .pdf-btn {
+
     background:
         linear-gradient(
             135deg,
-            #dc2626,
-            #e11d48
+            #DC2626,
+            #E11D48
         );
 }
 
 .pdf-btn:hover {
+
     background:
         linear-gradient(
             135deg,
-            #b91c1c,
-            #be123c
+            #B91C1C,
+            #BE123C
         );
 }
 
 
 /* Analyze Again */
 
-.button-container button:last-child {
+.button-container
+button:last-child {
+
     background:
         linear-gradient(
             135deg,
-            #2563eb,
-            #4f46e5
+            #2563EB,
+            #0EA5E9
         );
 }
 
-.button-container button:last-child:hover {
+.button-container
+button:last-child:hover {
+
     background:
         linear-gradient(
             135deg,
-            #1d4ed8,
-            #4338ca
+            #1D4ED8,
+            #0284C7
         );
 }
 
 
-/* ================================
-   FOOTER NOTE
-================================ */
+/* =========================================================
+   MEDICAL NOTE
+========================================================= */
 
 .note {
+
+    margin-top: 23px;
+
+    padding: 17px 20px;
+
     text-align: center;
-
-    margin-top: 25px;
-
-    padding: 18px;
 
     border-radius: 14px;
 
-    background: #fff7ed;
+    background:
+        rgba(70, 35, 12, 0.35);
 
-    border: 1px solid #fed7aa;
+    border:
+        1px solid
+        rgba(245, 158, 11, 0.18);
 
-    color: #9a3412;
+    color: #FDBA74;
 
-    font-size: 13px;
+    font-size: 12.5px;
 
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 
-/* ================================
-   MOBILE
-================================ */
+/* =========================================================
+   FOCUS
+========================================================= */
 
-@media (max-width: 900px) {
+button:focus-visible {
+
+    outline:
+        3px solid
+        rgba(45, 212, 191, 0.45);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
 
     .visual-grid {
-        grid-template-columns: 1fr;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .visual-box:last-child {
+
+        grid-column:
+            1 / -1;
+
+        max-width: 50%;
+
+        width: 100%;
+
+        margin: 0 auto;
     }
 
     .visual-box img {
-        height: 300px;
+
+        height: 310px;
     }
 }
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media (max-width: 700px) {
 
     body {
-        padding: 20px 12px;
+
+        padding: 22px 12px;
+    }
+
+    .container {
+
+        max-width: 100%;
+    }
+
+    .header {
+
+        margin-bottom: 28px;
     }
 
     .header h1 {
+
         font-size: 30px;
+
+        letter-spacing: -0.7px;
     }
 
     .header p {
-        font-size: 14px;
+
+        font-size: 13.5px;
     }
 
     .card {
-        padding: 22px 18px;
+
+        padding: 22px 16px;
+
+        margin-bottom: 17px;
+
+        border-radius: 18px;
     }
 
-    .summary-grid {
-        grid-template-columns: 1fr;
+    .section-title {
+
+        font-size: 19px;
+
+        margin-bottom: 19px;
     }
 
-    .probability-grid {
-        grid-template-columns: 1fr;
+    .section-title::before {
+
+        height: 22px;
     }
 
-    .visual-grid {
-        grid-template-columns: 1fr;
+    .classification-box {
+
+        padding: 25px 15px;
     }
 
     #classification {
-        font-size: 30px;
+
+        font-size: 29px;
+    }
+
+    /* Keep confidence/model stacked ONLY on small mobile */
+
+    .summary-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .summary-item {
+
+        min-height: 105px;
+
+        padding: 18px;
+    }
+
+    .value {
+
+        font-size: 22px;
+    }
+
+    .summary-item:nth-child(2) .value {
+
+        font-size: 21px;
+    }
+
+    .probability-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .probability-card {
+
+        padding: 18px;
+    }
+
+    .visual-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    .visual-box {
+
+        width: 100%;
+
+        max-width: none !important;
+
+        grid-column: auto !important;
+
+        padding: 15px;
+    }
+
+    .visual-box img {
+
+        width: 100%;
+
+        height: 300px;
+
+        object-fit: contain;
+
+        object-position: center center;
     }
 
     .button-container {
+
         flex-direction: column;
+
+        width: 100%;
+
+        gap: 10px;
     }
 
     button {
+
         width: 100%;
-        max-width: 320px;
+
+        max-width: 360px;
+
+        min-height: 48px;
+    }
+
+    .note {
+
+        font-size: 12px;
+
+        padding: 15px;
     }
 }
 
 
-/* ================================
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+    body {
+
+        padding: 16px 9px;
+    }
+
+    .header h1 {
+
+        font-size: 27px;
+    }
+
+    .header p {
+
+        font-size: 12.5px;
+    }
+
+    .card {
+
+        padding: 20px 13px;
+    }
+
+    .section-title {
+
+        font-size: 18px;
+    }
+
+    .classification-box {
+
+        padding: 22px 12px;
+    }
+
+    #classification {
+
+        font-size: 26px;
+    }
+
+    .visual-box img {
+
+        height: 260px;
+    }
+
+    .description {
+
+        font-size: 12px;
+    }
+
+    button {
+
+        font-size: 13.5px;
+
+        padding: 12px 18px;
+    }
+}
+
+
+/* =========================================================
    PRINT / PDF
-================================ */
+========================================================= */
 
 @media print {
 
     body {
-        background: white;
+
+        background: #FFFFFF;
+
+        color: #111827;
+
         padding: 0;
     }
 
     .container {
+
         max-width: 100%;
     }
 
+    .header h1 {
+
+        color: #172554;
+
+        -webkit-text-fill-color: #172554;
+    }
+
+    .header p {
+
+        color: #64748B;
+    }
+
     .card {
+
+        background: #FFFFFF;
+
+        border:
+            1px solid
+            #D1D5DB;
+
         box-shadow: none;
+
         break-inside: avoid;
+
         page-break-inside: avoid;
     }
 
+    .classification-box,
+    .summary-item,
+    .probability-card,
     .visual-box {
-        break-inside: avoid;
-        page-break-inside: avoid;
+
+        background: #FFFFFF;
+
+        color: #111827;
+
+        box-shadow: none;
+    }
+
+    .visual-box img {
+
+        background: #F8FAFC;
+
+        border:
+            1px solid
+            #CBD5E1;
     }
 
     .button-container {
+
         display: none;
     }
 
     .note {
-        margin-top: 20px;
+
+        color: #9A3412;
+
+        background: #FFF7ED;
+
+        border:
+            1px solid
+            #FED7AA;
     }
 }
 
@@ -584,77 +1294,85 @@ button:hover {
 
 </head>
 
+
 <body>
 
-<div class="container" id="resultPage">
 
-<!-- ================================
+<div
+    class="container"
+    id="resultPage"
+>
+
+
+<!-- =====================================================
      HEADER
-================================ -->
+===================================================== -->
 
 <div class="header">
 
-<h1>ASD Detection Result</h1>
+    <h1>
+        ASD Detection Result
+    </h1>
 
-<p>
-    Deep Learning Based Facial Image Analysis
-</p>
-
+    <p>
+        Deep Learning Based Facial Image Analysis
+    </p>
 
 </div>
 
-<!-- ================================
+
+<!-- =====================================================
      PREDICTION SUMMARY
-================================ -->
+===================================================== -->
 
 <div class="card">
 
-
-<div class="section-title">
-    Prediction Summary
-</div>
-
-
-<div class="classification-box">
-
-    <div class="classification-label">
-        Classification
+    <div class="section-title">
+        Prediction Summary
     </div>
 
-    <div id="classification">
-        Loading...
-    </div>
 
-</div>
+    <div class="classification-box">
 
-
-<div class="summary-grid">
-
-    <div class="summary-item">
-
-        <div class="label">
-            Confidence
+        <div class="classification-label">
+            Classification
         </div>
 
-        <div
-            class="value"
-            id="confidence">
-
-            --
-
+        <div id="classification">
+            Loading...
         </div>
 
     </div>
 
 
-    <div class="summary-item">
+    <div class="summary-grid">
 
-        <div class="label">
-            Model
+        <div class="summary-item">
+
+            <div class="label">
+                Confidence
+            </div>
+
+            <div
+                class="value"
+                id="confidence"
+            >
+                --
+            </div>
+
         </div>
 
-        <div class="value">
-            RegNetY-800MF
+
+        <div class="summary-item">
+
+            <div class="label">
+                Model
+            </div>
+
+            <div class="value">
+                RegNetY-800MF
+            </div>
+
         </div>
 
     </div>
@@ -662,234 +1380,235 @@ button:hover {
 </div>
 
 
-</div>
-
-<!-- ================================
+<!-- =====================================================
      CLASS PROBABILITY
-================================ -->
+===================================================== -->
 
 <div class="card">
 
-
-<div class="section-title">
-    Class Probability
-</div>
-
-
-<div class="probability-grid">
+    <div class="section-title">
+        Class Probability
+    </div>
 
 
-    <div class="probability-card">
-
-        <div class="probability-header">
-
-            <span>
-                ASD Probability
-            </span>
-
-            <span
-                id="asdProbabilityText"
-                class="probability-value">
-
-                0%
-
-            </span>
-
-        </div>
+    <div class="probability-grid">
 
 
-        <div class="bar-background">
+        <div class="probability-card">
 
-            <div
-                id="asdBar"
-                class="bar asd-bar">
+            <div class="probability-header">
+
+                <span>
+                    ASD Probability
+                </span>
+
+                <span
+                    id="asdProbabilityText"
+                    class="probability-value"
+                >
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="bar-background">
+
+                <div
+                    id="asdBar"
+                    class="bar asd-bar"
+                ></div>
+
             </div>
 
         </div>
 
-    </div>
+
+        <div class="probability-card">
+
+            <div class="probability-header">
+
+                <span>
+                    Non-ASD Probability
+                </span>
+
+                <span
+                    id="nonAsdProbabilityText"
+                    class="probability-value"
+                >
+                    0%
+                </span>
+
+            </div>
 
 
-    <div class="probability-card">
+            <div class="bar-background">
 
-        <div class="probability-header">
+                <div
+                    id="nonAsdBar"
+                    class="bar non-asd-bar"
+                ></div>
 
-            <span>
-                Non-ASD Probability
-            </span>
-
-            <span
-                id="nonAsdProbabilityText"
-                class="probability-value">
-
-                0%
-
-            </span>
-
-        </div>
-
-
-        <div class="bar-background">
-
-            <div
-                id="nonAsdBar"
-                class="bar non-asd-bar">
             </div>
 
         </div>
 
+
     </div>
 
 </div>
 
 
-</div>
-
-<!-- ================================
+<!-- =====================================================
      GRAD-CAM
-================================ -->
+===================================================== -->
 
 <div class="card">
 
-
-<div class="section-title">
-    Grad-CAM Visualization
-</div>
-
-
-<div class="visual-grid">
-
-
-    <div class="visual-box">
-
-        <h3>
-            Original Image
-        </h3>
-
-        <img
-            id="originalImage"
-            src=""
-            alt="Original Image">
-
-        <div class="description">
-            Original facial image provided
-            to the model.
-        </div>
-
+    <div class="section-title">
+        Grad-CAM Visualization
     </div>
 
 
-    <div class="visual-box">
+    <div class="visual-grid">
 
-        <h3>
-            Grad-CAM Heatmap
-        </h3>
 
-        <img
-            id="heatmapImage"
-            src=""
-            alt="Grad-CAM Heatmap">
+        <div class="visual-box">
 
-        <div class="description">
-            Heatmap showing regions that
-            received stronger attention
-            from the model.
+            <h3>
+                Original Image
+            </h3>
+
+            <img
+                id="originalImage"
+                src=""
+                alt="Original Image"
+            >
+
+            <div class="description">
+                Original facial image provided
+                to the model.
+            </div>
+
         </div>
 
-    </div>
 
+        <div class="visual-box">
 
-    <div class="visual-box">
+            <h3>
+                Grad-CAM Heatmap
+            </h3>
 
-        <h3>
-            Overlay Image
-        </h3>
+            <img
+                id="heatmapImage"
+                src=""
+                alt="Grad-CAM Heatmap"
+            >
 
-        <img
-            id="overlayImage"
-            src=""
-            alt="Grad-CAM Overlay">
+            <div class="description">
+                Heatmap showing regions that
+                received stronger attention
+                from the model.
+            </div>
 
-        <div class="description">
-            Grad-CAM heatmap overlaid on
-            the original facial image.
         </div>
 
-    </div>
 
+        <div class="visual-box">
+
+            <h3>
+                Overlay Image
+            </h3>
+
+            <img
+                id="overlayImage"
+                src=""
+                alt="Grad-CAM Overlay"
+            >
+
+            <div class="description">
+                Grad-CAM heatmap overlaid on
+                the original facial image.
+            </div>
+
+        </div>
+
+
+    </div>
 
 </div>
 
 
-</div>
-
-<!-- ================================
+<!-- =====================================================
      BUTTONS
-================================ -->
+===================================================== -->
 
 <div class="button-container">
 
 
-<button
-    class="download-btn"
-    onclick="downloadScreenshot()">
-
-    Download Screenshot
-
-</button>
-
-
-<button
-    class="pdf-btn"
-    onclick="downloadPDF()">
-
-    Download PDF
-
-</button>
+    <button
+        class="download-btn"
+        onclick="downloadScreenshot()"
+    >
+        📸 Download Screenshot
+    </button>
 
 
-<button
-    onclick="goBack()">
+    <button
+        class="pdf-btn"
+        onclick="downloadPDF()"
+    >
+        📄 Download PDF
+    </button>
 
-    Analyze Another Image
 
-</button>
+    <button
+        onclick="goBack()"
+    >
+        🔄 Analyze Another Image
+    </button>
 
 
 </div>
 
-<!-- ================================
-     NOTE
-================================ -->
+
+<!-- =====================================================
+     MEDICAL NOTE
+===================================================== -->
 
 <div class="note">
 
+    This AI system provides an automated
+    prediction and should not be considered
+    a medical diagnosis.
 
-This AI system provides an automated
-prediction and should not be considered
-a medical diagnosis.
+</div>
 
 
 </div>
 
-</div>
 
 <script>
 
-/* ================================
+
+/* =========================================================
    GET STORED DATA
-================================ */
+========================================================= */
 
 const storedResult =
-    sessionStorage.getItem("asdResult");
+    sessionStorage.getItem(
+        "asdResult"
+    );
 
 const originalImage =
-    sessionStorage.getItem("originalImage");
+    sessionStorage.getItem(
+        "originalImage"
+    );
 
 
-/* ================================
+/* =========================================================
    DISPLAY RESULT
-================================ */
+========================================================= */
 
 if (!storedResult) {
 
@@ -901,144 +1620,212 @@ if (!storedResult) {
 }
 else {
 
-    const result =
-        JSON.parse(storedResult);
+    try {
+
+        const result =
+            JSON.parse(
+                storedResult
+            );
 
 
-    /* Classification */
+        /* =====================================================
+           CLASSIFICATION
+        ===================================================== */
 
-    document.getElementById(
-        "classification"
-    ).innerText =
-        result.prediction;
+        const classificationElement =
+            document.getElementById(
+                "classification"
+            );
 
 
-    /* Classification Color */
+        classificationElement.innerText =
+            result.prediction ||
+            "Unknown";
 
-    const classification =
-        result.prediction.toLowerCase();
 
-    const classificationElement =
+        const classification =
+            String(
+                result.prediction || ""
+            ).toLowerCase();
+
+
+        if (
+            classification.includes(
+                "non"
+            )
+        ) {
+
+            classificationElement.style.color =
+                "#22C55E";
+
+        }
+        else {
+
+            classificationElement.style.color =
+                "#F87171";
+        }
+
+
+        /* =====================================================
+           CONFIDENCE
+        ===================================================== */
+
+        const confidence =
+            Number(
+                result.confidence || 0
+            ) * 100;
+
+
         document.getElementById(
-            "classification"
+            "confidence"
+        ).innerText =
+            confidence.toFixed(2) + "%";
+
+
+        /* =====================================================
+           ASD PROBABILITY
+        ===================================================== */
+
+        const asdProbability =
+            Number(
+                result.asd_probability || 0
+            ) * 100;
+
+
+        document.getElementById(
+            "asdProbabilityText"
+        ).innerText =
+            asdProbability.toFixed(2) + "%";
+
+
+        document.getElementById(
+            "asdBar"
+        ).style.width =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    asdProbability
+                )
+            ) + "%";
+
+
+        /* =====================================================
+           NON-ASD PROBABILITY
+        ===================================================== */
+
+        const nonAsdProbability =
+            Number(
+                result.non_asd_probability || 0
+            ) * 100;
+
+
+        document.getElementById(
+            "nonAsdProbabilityText"
+        ).innerText =
+            nonAsdProbability.toFixed(2) + "%";
+
+
+        document.getElementById(
+            "nonAsdBar"
+        ).style.width =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    nonAsdProbability
+                )
+            ) + "%";
+
+
+        /* =====================================================
+           ORIGINAL IMAGE
+        ===================================================== */
+
+        if (originalImage) {
+
+            document.getElementById(
+                "originalImage"
+            ).src =
+                originalImage;
+
+        }
+        else {
+
+            document.getElementById(
+                "originalImage"
+            ).alt =
+                "Original image not available";
+        }
+
+
+        /* =====================================================
+           GRAD-CAM HEATMAP
+        ===================================================== */
+
+        if (
+            result.gradcam_heatmap
+        ) {
+
+            document.getElementById(
+                "heatmapImage"
+            ).src =
+                result.gradcam_heatmap;
+
+        }
+        else {
+
+            document.getElementById(
+                "heatmapImage"
+            ).alt =
+                "Grad-CAM heatmap not available";
+        }
+
+
+        /* =====================================================
+           GRAD-CAM OVERLAY
+        ===================================================== */
+
+        if (
+            result.gradcam_overlay
+        ) {
+
+            document.getElementById(
+                "overlayImage"
+            ).src =
+                result.gradcam_overlay;
+
+        }
+        else {
+
+            document.getElementById(
+                "overlayImage"
+            ).alt =
+                "Grad-CAM overlay not available";
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Result parsing error:",
+            error
         );
 
-    if (
-        classification.includes("non")
-    ) {
-
-        classificationElement.style.color =
-            "#16a34a";
-
-    }
-    else {
-
-        classificationElement.style.color =
-            "#dc2626";
-
-    }
-
-
-    /* Confidence */
-
-    const confidence =
-        result.confidence * 100;
-
-    document.getElementById(
-        "confidence"
-    ).innerText =
-        confidence.toFixed(2) + "%";
-
-
-    /* ASD Probability */
-
-    const asdProbability =
-        result.asd_probability * 100;
-
-    document.getElementById(
-        "asdProbabilityText"
-    ).innerText =
-        asdProbability.toFixed(2) + "%";
-
-    document.getElementById(
-        "asdBar"
-    ).style.width =
-        asdProbability + "%";
-
-
-    /* Non-ASD Probability */
-
-    const nonAsdProbability =
-        result.non_asd_probability * 100;
-
-    document.getElementById(
-        "nonAsdProbabilityText"
-    ).innerText =
-        nonAsdProbability.toFixed(2) + "%";
-
-    document.getElementById(
-        "nonAsdBar"
-    ).style.width =
-        nonAsdProbability + "%";
-
-
-    /* Original Image */
-
-    if (originalImage) {
-
         document.getElementById(
-            "originalImage"
-        ).src =
-            originalImage;
-
-    }
-
-
-    /* Grad-CAM Heatmap */
-
-    if (result.gradcam_heatmap) {
-
-        document.getElementById(
-            "heatmapImage"
-        ).src =
-            result.gradcam_heatmap;
-
-    }
-    else {
-
-        document.getElementById(
-            "heatmapImage"
-        ).alt =
-            "Grad-CAM heatmap not available";
-
-    }
-
-
-    /* Grad-CAM Overlay */
-
-    if (result.gradcam_overlay) {
-
-        document.getElementById(
-            "overlayImage"
-        ).src =
-            result.gradcam_overlay;
-
-    }
-    else {
-
-        document.getElementById(
-            "overlayImage"
-        ).alt =
-            "Grad-CAM overlay not available";
+            "classification"
+        ).innerText =
+            "Invalid result";
 
     }
 
 }
 
 
-/* ================================
+/* =========================================================
    DOWNLOAD SCREENSHOT
-================================ */
+========================================================= */
 
 async function downloadScreenshot() {
 
@@ -1055,15 +1842,21 @@ async function downloadScreenshot() {
                 resultPage,
                 {
                     scale: 2,
+
                     useCORS: true,
+
                     allowTaint: true,
-                    backgroundColor: "#f4f7fb"
+
+                    backgroundColor:
+                        "#071321"
                 }
             );
 
 
         const link =
-            document.createElement("a");
+            document.createElement(
+                "a"
+            );
 
 
         link.download =
@@ -1096,9 +1889,9 @@ async function downloadScreenshot() {
 }
 
 
-/* ================================
+/* =========================================================
    DOWNLOAD PDF
-================================ */
+========================================================= */
 
 function downloadPDF() {
 
@@ -1107,9 +1900,9 @@ function downloadPDF() {
 }
 
 
-/* ================================
+/* =========================================================
    ANALYZE ANOTHER IMAGE
-================================ */
+========================================================= */
 
 function goBack() {
 
@@ -1128,6 +1921,7 @@ function goBack() {
 }
 
 </script>
+
 
 </body>
 

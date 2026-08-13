@@ -1,123 +1,228 @@
-// ==========================================
-// ASD Detection System - Page 1
-// ==========================================
+// =========================================================
+// ASD DETECTION SYSTEM
+// FINAL PAGE 1 SCRIPT
+// Upload + Camera + Mobile + Desktop + Prediction
+// =========================================================
 
 
-// ==========================================
-// Backend API
-// ==========================================
+// =========================================================
+// BACKEND API
+// =========================================================
 
-const API_URL =
-    "http://127.0.0.1:8000/predict";
+// LOCAL DEVELOPMENT
+const API_URL = "http://127.0.0.1:8000/predict";
 
-
-// ==========================================
-// Elements
-// ==========================================
-
-const imageInput =
-    document.getElementById("imageInput");
-
-const cameraBtn =
-    document.getElementById("cameraBtn");
-
-const cameraSection =
-    document.getElementById("cameraSection");
-
-const camera =
-    document.getElementById("camera");
-
-const captureBtn =
-    document.getElementById("captureBtn");
-
-const closeCameraBtn =
-    document.getElementById("closeCameraBtn");
-
-const previewSection =
-    document.getElementById("previewSection");
-
-const previewImage =
-    document.getElementById("previewImage");
-
-const predictBtn =
-    document.getElementById("predictBtn");
-
-const loading =
-    document.getElementById("loading");
+// IMPORTANT:
+// যখন Render backend deploy করবে, উপরের URL পরিবর্তন করে:
+//
+// const API_URL = "https://YOUR-BACKEND.onrender.com/predict";
+//
+// করবে।
+//
+// Mobile phone থেকে 127.0.0.1 ব্যবহার করলে backend phone-এর
+// নিজের device-এ খুঁজবে, তাই deployed backend URL লাগবে.
 
 
-// ==========================================
-// Selected Image
-// ==========================================
+// =========================================================
+// DOM ELEMENTS
+// =========================================================
+
+const imageInput = document.getElementById("imageInput");
+const cameraBtn = document.getElementById("cameraBtn");
+
+const cameraSection = document.getElementById("cameraSection");
+const camera = document.getElementById("camera");
+
+const captureBtn = document.getElementById("captureBtn");
+const closeCameraBtn = document.getElementById("closeCameraBtn");
+
+const previewSection = document.getElementById("previewSection");
+const previewImage = document.getElementById("previewImage");
+
+const predictBtn = document.getElementById("predictBtn");
+const loading = document.getElementById("loading");
+
+
+// =========================================================
+// STATE
+// =========================================================
 
 let selectedFile = null;
-
-
-// ==========================================
-// Camera Stream
-// ==========================================
-
 let cameraStream = null;
+let previewObjectURL = null;
+let isPredicting = false;
 
 
-// ==========================================
-// Upload Image
-// ==========================================
+// =========================================================
+// INITIAL STATE
+// =========================================================
+
+function resetUI() {
+
+    selectedFile = null;
+    isPredicting = false;
+
+    predictBtn.disabled = true;
+
+    previewSection.style.display = "none";
+    loading.style.display = "none";
+
+    stopCamera();
+
+}
+
+
+// =========================================================
+// IMAGE PREVIEW
+// =========================================================
+
+function showImagePreview(file) {
+
+    if (!file) {
+        return;
+    }
+
+    // Release previous object URL
+    if (previewObjectURL) {
+        URL.revokeObjectURL(previewObjectURL);
+    }
+
+    previewObjectURL =
+        URL.createObjectURL(file);
+
+    previewImage.src =
+        previewObjectURL;
+
+    previewSection.style.display =
+        "block";
+
+    predictBtn.disabled =
+        false;
+
+}
+
+
+// =========================================================
+// UPLOAD IMAGE
+// =========================================================
 
 imageInput.addEventListener(
     "change",
     function () {
 
         const file =
-            this.files[0];
+            this.files && this.files[0];
 
         if (!file) {
             return;
         }
 
 
+        // Validate image
+        if (!file.type.startsWith("image/")) {
+
+            alert(
+                "Please select a valid image file."
+            );
+
+            this.value = "";
+
+            return;
+        }
+
+
+        // Optional size validation
+        const maxSize =
+            10 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+
+            alert(
+                "Image size must be less than 10 MB."
+            );
+
+            this.value = "";
+
+            return;
+        }
+
+
         // Save selected file
-        selectedFile = file;
+        selectedFile =
+            file;
 
 
-        // Stop camera if running
+        // Stop camera
         stopCamera();
 
 
-        // Create preview
-        const imageURL =
-            URL.createObjectURL(file);
-
-        previewImage.src =
-            imageURL;
-
-
         // Show preview
-        previewSection.style.display =
-            "block";
+        showImagePreview(
+            selectedFile
+        );
 
 
-        // Enable prediction button
-        predictBtn.disabled =
-            false;
+        // Clear previous result
+        sessionStorage.removeItem(
+            "asdResult"
+        );
+
+        sessionStorage.removeItem(
+            "originalImage"
+        );
+
     }
 );
 
 
-// ==========================================
-// Open Camera
-// ==========================================
+// =========================================================
+// OPEN CAMERA
+// =========================================================
 
 cameraBtn.addEventListener(
     "click",
     async function () {
+
+        // If camera already open
+        if (cameraStream) {
+            return;
+        }
+
+
+        // Browser support check
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
+
+            alert(
+                "Camera is not supported by this browser."
+            );
+
+            return;
+        }
+
 
         try {
 
             cameraStream =
                 await navigator.mediaDevices.getUserMedia(
                     {
-                        video: true
+                        video: {
+                            facingMode: {
+                                ideal: "user"
+                            },
+
+                            width: {
+                                ideal: 1280
+                            },
+
+                            height: {
+                                ideal: 720
+                            }
+                        },
+
+                        audio: false
                     }
                 );
 
@@ -129,36 +234,92 @@ cameraBtn.addEventListener(
             cameraSection.style.display =
                 "block";
 
+
+            // Make sure camera has started
+            await camera.play();
+
+
         }
 
         catch (error) {
 
-            console.error(error);
-
-            alert(
-                "Unable to access camera. Please allow camera permission."
+            console.error(
+                "Camera Error:",
+                error
             );
+
+
+            let message =
+                "Unable to access camera.";
+
+
+            if (
+                error.name ===
+                "NotAllowedError"
+            ) {
+
+                message =
+                    "Camera permission was denied. Please allow camera access and try again.";
+
+            }
+
+            else if (
+                error.name ===
+                "NotFoundError"
+            ) {
+
+                message =
+                    "No camera was found on this device.";
+
+            }
+
+            else if (
+                error.name ===
+                "NotReadableError"
+            ) {
+
+                message =
+                    "Camera is already being used by another application.";
+
+            }
+
+
+            alert(message);
+
+
+            stopCamera();
+
         }
+
     }
 );
 
 
-// ==========================================
-// Capture Image
-// ==========================================
+// =========================================================
+// CAPTURE IMAGE
+// =========================================================
 
 captureBtn.addEventListener(
     "click",
     function () {
 
-        // Check camera
+        if (!cameraStream) {
+
+            alert(
+                "Camera is not active."
+            );
+
+            return;
+        }
+
+
         if (
             !camera.videoWidth ||
             !camera.videoHeight
         ) {
 
             alert(
-                "Camera is not ready yet."
+                "Camera is not ready yet. Please wait a moment."
             );
 
             return;
@@ -179,9 +340,20 @@ captureBtn.addEventListener(
             camera.videoHeight;
 
 
-        // Canvas context
         const context =
-            canvas.getContext("2d");
+            canvas.getContext(
+                "2d"
+            );
+
+
+        if (!context) {
+
+            alert(
+                "Unable to capture image."
+            );
+
+            return;
+        }
 
 
         // Draw camera frame
@@ -194,7 +366,7 @@ captureBtn.addEventListener(
         );
 
 
-        // Convert canvas to image
+        // Convert to JPEG
         canvas.toBlob(
             function (blob) {
 
@@ -214,41 +386,45 @@ captureBtn.addEventListener(
                         [blob],
                         "camera_image.jpg",
                         {
-                            type: "image/jpeg"
+                            type:
+                                "image/jpeg"
                         }
                     );
 
 
-                // Preview captured image
-                previewImage.src =
-                    URL.createObjectURL(
-                        blob
-                    );
-
-
                 // Show preview
-                previewSection.style.display =
-                    "block";
-
-
-                // Enable prediction
-                predictBtn.disabled =
-                    false;
+                showImagePreview(
+                    selectedFile
+                );
 
 
                 // Stop camera
                 stopCamera();
 
+
+                // Clear old result
+                sessionStorage.removeItem(
+                    "asdResult"
+                );
+
+                sessionStorage.removeItem(
+                    "originalImage"
+                );
+
             },
-            "image/jpeg"
+
+            "image/jpeg",
+
+            0.92
         );
+
     }
 );
 
 
-// ==========================================
-// Close Camera
-// ==========================================
+// =========================================================
+// CLOSE CAMERA
+// =========================================================
 
 closeCameraBtn.addEventListener(
     "click",
@@ -260,9 +436,9 @@ closeCameraBtn.addEventListener(
 );
 
 
-// ==========================================
-// Stop Camera
-// ==========================================
+// =========================================================
+// STOP CAMERA
+// =========================================================
 
 function stopCamera() {
 
@@ -271,10 +447,15 @@ function stopCamera() {
         cameraStream
             .getTracks()
             .forEach(
-                track => track.stop()
+                function (track) {
+
+                    track.stop();
+
+                }
             );
 
-        cameraStream = null;
+        cameraStream =
+            null;
     }
 
 
@@ -284,16 +465,22 @@ function stopCamera() {
 
     cameraSection.style.display =
         "none";
+
 }
 
 
-// ==========================================
-// Predict
-// ==========================================
+// =========================================================
+// PREDICT BUTTON
+// =========================================================
 
 predictBtn.addEventListener(
     "click",
     async function () {
+
+        // Prevent duplicate clicks
+        if (isPredicting) {
+            return;
+        }
 
 
         // Check image
@@ -307,19 +494,32 @@ predictBtn.addEventListener(
         }
 
 
-        // Disable button
+        // Start prediction state
+        isPredicting =
+            true;
+
+
         predictBtn.disabled =
             true;
 
 
-        // Show loading
         loading.style.display =
             "block";
 
 
-        // ==========================================
-        // Create FormData
-        // ==========================================
+        // Clear old result
+        sessionStorage.removeItem(
+            "asdResult"
+        );
+
+        sessionStorage.removeItem(
+            "originalImage"
+        );
+
+
+        // =====================================================
+        // FORM DATA
+        // =====================================================
 
         const formData =
             new FormData();
@@ -333,10 +533,9 @@ predictBtn.addEventListener(
 
         try {
 
-
-            // ==========================================
-            // Send Image to Backend
-            // ==========================================
+            // =================================================
+            // SEND REQUEST
+            // =================================================
 
             const response =
                 await fetch(
@@ -348,22 +547,51 @@ predictBtn.addEventListener(
                 );
 
 
-            // ==========================================
-            // Check Response
-            // ==========================================
+            // =================================================
+            // HTTP ERROR
+            // =================================================
 
             if (!response.ok) {
 
+                let errorMessage =
+                    "Prediction request failed.";
+
+
+                try {
+
+                    const errorData =
+                        await response.json();
+
+
+                    if (
+                        errorData.detail
+                    ) {
+
+                        errorMessage =
+                            errorData.detail;
+
+                    }
+
+                }
+
+                catch (e) {
+
+                    // Ignore JSON parsing error
+
+                }
+
+
                 throw new Error(
-                    "Prediction request failed. HTTP Status: " +
+                    errorMessage +
+                    " HTTP Status: " +
                     response.status
                 );
             }
 
 
-            // ==========================================
-            // Get JSON Result
-            // ==========================================
+            // =================================================
+            // JSON RESULT
+            // =================================================
 
             const result =
                 await response.json();
@@ -375,9 +603,31 @@ predictBtn.addEventListener(
             );
 
 
-            // ==========================================
-            // Save Prediction Result
-            // ==========================================
+            // =================================================
+            // VALIDATE RESULT
+            // =================================================
+
+            if (!result) {
+
+                throw new Error(
+                    "Backend returned an empty result."
+                );
+            }
+
+
+            if (
+                !result.prediction
+            ) {
+
+                throw new Error(
+                    "Prediction result is missing."
+                );
+            }
+
+
+            // =================================================
+            // SAVE RESULT
+            // =================================================
 
             sessionStorage.setItem(
                 "asdResult",
@@ -385,9 +635,9 @@ predictBtn.addEventListener(
             );
 
 
-            // ==========================================
-            // Save Original Image
-            // ==========================================
+            // =================================================
+            // SAVE ORIGINAL IMAGE
+            // =================================================
 
             const reader =
                 new FileReader();
@@ -396,31 +646,67 @@ predictBtn.addEventListener(
             reader.onload =
                 function () {
 
+                    try {
 
-                    sessionStorage.setItem(
-                        "originalImage",
-                        reader.result
-                    );
+                        sessionStorage.setItem(
+                            "originalImage",
+                            reader.result
+                        );
 
 
-                    // ==========================================
-                    // Go to Result Page
-                    // ==========================================
+                        // =====================================
+                        // SUCCESS
+                        // GO TO RESULT PAGE
+                        // =====================================
 
-                    window.location.href =
-                        "result.html";
+                        window.location.href =
+                            "result.html";
+
+                    }
+
+                    catch (storageError) {
+
+                        console.error(
+                            "Storage Error:",
+                            storageError
+                        );
+
+
+                        alert(
+                            "Unable to save image for the result page."
+                        );
+
+
+                        isPredicting =
+                            false;
+
+                        predictBtn.disabled =
+                            false;
+
+                    }
+
                 };
 
 
             reader.onerror =
                 function () {
 
+                    console.error(
+                        "FileReader Error"
+                    );
+
+
                     alert(
                         "Unable to read the selected image."
                     );
 
+
+                    isPredicting =
+                        false;
+
                     predictBtn.disabled =
                         false;
+
                 };
 
 
@@ -428,8 +714,12 @@ predictBtn.addEventListener(
                 selectedFile
             );
 
-
         }
+
+
+        // =====================================================
+        // FETCH ERROR
+        // =====================================================
 
         catch (error) {
 
@@ -439,22 +729,77 @@ predictBtn.addEventListener(
             );
 
 
+            let message =
+                error.message;
+
+
+            // Connection error
+            if (
+                error.name ===
+                "TypeError"
+            ) {
+
+                message =
+                    "Unable to connect to the prediction server. Please make sure the backend is running.";
+
+            }
+
+
             alert(
-                "ERROR: " +
-                error.message
+                "Prediction Error:\n\n" +
+                message
             );
+
+
+            isPredicting =
+                false;
 
 
             predictBtn.disabled =
                 false;
+
         }
 
+
+        // =====================================================
+        // LOADING
+        // =====================================================
 
         finally {
 
             loading.style.display =
                 "none";
+
         }
 
     }
 );
+
+
+// =========================================================
+// PAGE CLEANUP
+// =========================================================
+
+window.addEventListener(
+    "beforeunload",
+    function () {
+
+        stopCamera();
+
+        if (previewObjectURL) {
+
+            URL.revokeObjectURL(
+                previewObjectURL
+            );
+
+        }
+
+    }
+);
+
+
+// =========================================================
+// INITIALIZE
+// =========================================================
+
+resetUI();
